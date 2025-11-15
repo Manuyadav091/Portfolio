@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sai Manohar — Java Developer & Full Stack Fresher</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <meta name="description" content="Portfolio of Sai Manohar — Java Developer / Full Stack Fresher" />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:linear-gradient(90deg,#06b6d4,#7c3aed);
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:14px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{
+  height:100%;
+  margin:0;
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  background: linear-gradient(120deg, #1a2a6c, #b21f1f, #fdbb2d);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+    a{color:inherit}
+    header{position:sticky;top:0;z-index:50;background:#0d1526;backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Nav */
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;color:#051025}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted);text-decoration:none}
+    nav a:hover{color:#fff;background:#0d1526;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--accent);color:#051025;font-weight:700;text-decoration:none}
+
+    /* Hamburger */
+    .hamb{display:none;background:transparent;border:0;color:var(--muted)}
+
+    main{padding:60px 0}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center}
+    .card{background:#0d1526;padding:28px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid #0d1526;margin:0 0 8px;color:#fff}
+    .intro p{margin:0;color:var(--muted)}
+    .role{display:inline-block;margin-top:14px;padding:8px 10px;border-radius:999px;background:#0d1526;color:#bfeafc;font-weight:700}
+    .socials{display:flex;gap:12px;margin-top:18px}
+    .btn{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:10px;background:transparent;border:1px solid #0d1526;color:#fff;text-decoration:none;font-weight:700}
+
+    /* Quick stats */
+    .meta{display:flex;gap:16px;margin-top:18px}
+    .meta .m{background:#0d1526;padding:12px;border-radius:10px;color:var(--muted);font-weight:700}
+
+    /* Sections */
+    section{margin-top:36px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .section-head h2{color:#0a0f1c;} h2{margin:0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .skills-list{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{background:#0d1526;padding:10px 12px;border-radius:10px;color:var(--muted);font-weight:700}
+
+    .project{padding:14px;border-radius:12px;background:#0d1526;border:1px solid #0d1526;color:var(--muted)}
+
+    .edu-item{padding:12px;border-radius:10px;background:#0d1526;color:var(--muted)}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:18px}
+    form{display:flex;flex-direction:column;gap:12px}
+    input,textarea{background:transparent;border:1px solid #0d1526;padding:12px;border-radius:10px;color:#eaf6ff}
+    input::placeholder,textarea::placeholder{color:#7e98ad}
+    button[type=submit]{padding:12px;border-radius:10px;border:0;background:var(--accent);color:#051025;font-weight:800}
+
+    footer{margin-top:48px;padding:18px 0;color:#76829b;text-align:center;background:#131b30;border-top:1px solid rgba(255,255,255,0.04)}
+
+    /* small screens */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .card{padding:20px}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      nav ul{display:none}
+      .hamb{display:inline-block}
+    }
+    @media (max-width:520px){
+      .grid-3{grid-template-columns:1fr}
+      .role{display:block}
+      .logo{width:44px;height:44px}
+    }
+
+    /* small animations */
+    .fade-up{opacity:0;transform:translateY(10px);animation:fadeUp .6s ease forwards}
+    .delay-1{animation-delay:.12s}.delay-2{animation-delay:.24s}.delay-3{animation-delay:.36s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    /* smooth scroll offset for fixed header */
+    :target{scroll-margin-top:88px}
+  
+/* Remove unwanted thin lines/borders near sections (override) */
+.card, header, footer, .contact-grid .card, .edu-item, .project { border: none !important; box-shadow: 0 8px 30px rgba(2,6,23,0.5); }
+footer { border-top: none !important; }
+/* If a hairline appears from anchor focus or outlines */
+a:focus, button:focus, input:focus, textarea:focus { outline: none; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">SM</div>
+        <div>
+          <div style="font-weight:800">Sai Manohar</div>
+          <div style="font-size:12px;color:var(--muted)">Java Developer / Full Stack Fresher</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="hamb" id="hamb" aria-label="toggle navigation">☰</button>
+        <ul id="menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="cta" href="https://drive.google.com/file/d/1uY1SjOkRJyzHyCv4675qb3TneaFV9UTW/view?usp=drive_link" target="_blank" rel="noopener">Resume ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="card intro fade-up delay-1">
+        <h1>Hello — I'm <span style="background:#0d1526;-webkit-background-clip:text;background-clip:text;color:transparent;">Sai Manohar</span></h1>
+        <p>I am a dedicated Java developer passionate about backend & web development. I build reliable server-side applications and enjoy learning full-stack development.</p>
+        <span class="role">Java Developer • Full Stack Fresher</span>
+
+        <div class="socials">
+          <a class="btn" href="https://github.com/Manuyadav091" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/sai-manohar9" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="mailto:saimanohar0911@gmail.com">Email</a>
+          <a class="btn" href="tel:+918074370555">Phone</a>
+          <a class="btn" href="https://drive.google.com/file/d/1uY1SjOkRJyzHyCv4675qb3TneaFV9UTW/view?usp=drive_link" target="_blank">Resume</a>
+        </div>
+
+        <div class="meta">
+          <div class="m">Skills: Java • Spring Boot • MySQL</div>
+          <div class="m">Projects: Food Delivery App</div>
+        </div>
+      </div>
+
+      <aside class="card fade-up delay-2">
+        <h3 style="margin-top:0">Contact</h3>
+        <p style="margin:6px 0;color:var(--muted)">Phone: <strong style="color:#dff6ff">8074370555</strong></p>
+        <p style="margin:6px 0;color:var(--muted)">Email: <a href="mailto:saimanohar0911@gmail.com">saimanohar0911@gmail.com</a></p>
+        <div style="margin-top:14px;display:flex;gap:8px">
+          <a class="btn" href="https://github.com/Manuyadav0911" target="_blank">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/sai-manohar9" target="_blank">LinkedIn</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">Resume available — <a href="https://drive.google.com/file/d/1uY1SjOkRJyzHyCv4675qb3TneaFV9UTW/view?usp=drive_link" target="_blank">Open</a></div>
+      </aside>
+    </section>
+
+    <section id="about" class="fade-up delay-2">
+      <div class="section-head">
+        <h2>About Me</h2>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <p>I am a dedicated Java developer passionate about backend & web development. I focus on building clean, maintainable, and well-tested server-side applications. I enjoy using Spring Boot for APIs and MySQL for persistence. I'm actively learning frontend technologies to become a well-rounded full-stack engineer.</p>
+      </div>
+    </section>
+
+    <section id="skills" class="fade-up delay-3">
+      <div class="section-head"><h2>Skills</h2></div>
+      <div class="card" style="margin-top:12px">
+        <div class="skills-list">
+          <div class="skill">Java</div>
+          <div class="skill">Spring Boot</div>
+          <div class="skill">MySQL</div>
+          <div class="skill">HTML</div>
+          <div class="skill">CSS</div>
+          <div class="skill">JavaScript</div>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted)">Comfortable with: REST APIs, basic CRUD, JDBC, Maven/Gradle, Git, and deploying small apps.</div>
+      </div>
+    </section>
+
+    <section id="projects" class="fade-up delay-1">
+      <div class="section-head"><h2>Projects</h2></div>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="project">
+          <h3>Food Delivery App</h3>
+          <p>A full-stack-style food delivery application (demo/project). Backend built with Spring Boot exposing RESTful endpoints, MySQL as the database, and a responsive frontend using HTML/CSS/JS. Features include menu browsing, order creation, and basic order tracking.</p>
+          <div style="margin-top:10px;color:var(--muted);font-weight:700">Tech: Java • Spring Boot • MySQL • HTML/CSS/JS</div>
+          <div style="margin-top:10px">
+            <a class="btn" href="https://github.com/Manuyadav0911" target="_blank">View on GitHub</a>
+          </div>
+        </div>
+
+        <div class="project">
+          <h3>Project Walkthrough</h3>
+          <p>Designed REST controllers, service-layer business logic, and database schema. Implemented basic authentication, DTO mapping, and exception handling. Focused on writing clean code and unit tests for core services.</p>
+        </div>
+
+        <div class="project">
+          <h3>Want to see more?</h3>
+          <p>Check my GitHub for detailed READMEs, code samples, and screenshots. I keep the repos organized and include setup instructions for running locally.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="fade-up delay-2">
+      <div class="section-head"><h2>Education</h2></div>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="edu-item">
+          <div style="font-weight:800">B.Tech — Computer Science</div>
+          <div style="color:var(--muted);margin-top:6px">Mallareddy University</div>
+          <div style="color:var(--muted);margin-top:6px">CGPA: 7.56</div>
+        </div>
+        <div class="edu-item">
+          <div style="font-weight:800">Certifications</div>
+          <div style="color:var(--muted);margin-top:6px">Cambridge English: Empower (Certificate of Completion)</div>
+          <div style="color:var(--muted);margin-top:6px">Java Fullstack Web Development — Tap Academy (2025)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="fade-up delay-3">
+      <div class="section-head"><h2>Contact</h2></div>
+      <div class="contact-grid" style="margin-top:12px">
+        <div class="card">
+          <form id="contactForm">
+            <label for="name" style="font-weight:700">Name</label>
+            <input type="text" id="name" placeholder="Your name" required>
+            <label for="email" style="font-weight:700">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" required>
+            <label for="message" style="font-weight:700">Message</label>
+            <textarea id="message" placeholder="Write a short message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h3 style="margin-top:0">Get in touch</h3>
+          <p style="color:var(--muted)">Email: <a href="mailto:saimanohar0911@gmail.com">saimanohar0911@gmail.com</a></p>
+          <p style="color:var(--muted)">Phone: <a href="tel:+918074370555">8074370555</a></p>
+          <div style="margin-top:10px"><a class="btn" href="https://github.com/Manuyadav0911" target="_blank">GitHub</a> <a class="btn" href="https://www.linkedin.com/in/sai-manohar9" target="_blank">LinkedIn</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Sai Manohar — Java Developer / Full Stack Fresher • <a href="mailto:saimanohar0911@gmail.com">saimanohar0911@gmail.com</a></div>
+    </footer>
+  </main>
+
+  <script>
+    // small interactive bits
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const hamb = document.getElementById('hamb');
+    const menu = document.getElementById('menu');
+    hamb && hamb.addEventListener('click', ()=>{
+      if(menu.style.display==='flex') menu.style.display='none'; else menu.style.display='flex';
+      menu.style.flexDirection='column';
+      menu.style.gap='8px';
+      menu.style.alignItems='flex-end';
+    });
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.startsWith('#')){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+          // close menu on mobile
+          if(window.innerWidth < 900 && menu.style.display==='flex') menu.style.display='none';
+        }
+      })
+    });
+
+    // contact form — opens mail client with prefilled data
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);
+      window.location = 'mailto:saimanohar0911@gmail.com?subject='+subject+'&body='+body;
+    });
+
+    // reveal animations
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.querySelectorAll('.fade-up').forEach((el,i)=>{ el.style.animationDelay = (i*120)+'ms'; el.classList.add('visible'); });
+    });
+  </script>
+</body>
+</html>
